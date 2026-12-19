@@ -13,14 +13,17 @@ import Layout from '../layouts/Layout.astro';
         <h1 id="profile-name">Zeqing Wang</h1>
         <p>
           I am an M.S. student in Computer Science (Artificial Intelligence) at the
-          University of Southern California. I received my bachelor's degree in Electronic
+          University of Southern California. I received my B.Eng. in Electronic
           and Computer Engineering from Shanghai Jiao Tong University.
         </p>
         <p>
-          My research spans robot learning, world models, uncertainty quantification,
-          3D vision and reconstruction, and human–robot interaction.
+          I study robot learning, world models, and 3D vision. I am interested in how
+          robots can use visual observations and the outcomes of their own actions
+          to adapt and learn while working around people.
         </p>
         <p class="profile-links">
+          <a href={`${import.meta.env.BASE_URL}Zeqing_Wang_CV.pdf`}>CV (PDF)</a>
+          <span>/</span>
           <a href="https://github.com/Zing110" target="_blank" rel="noopener noreferrer">GitHub</a>
           <span>/</span>
           <a href="https://www.linkedin.com/in/zeqing-wang-477405374/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -33,19 +36,18 @@ import Layout from '../layouts/Layout.astro';
     <section class="content-section" aria-labelledby="interests-title">
       <h2 id="interests-title">Research Interests</h2>
       <div class="research-vision">
-        <h3>Embodied Cognitive Agents</h3>
-        <p class="vision-tagline">Robotic agents that know what to do, when to act, how to execute, and how to collaborate.</p>
+        <h3>Learning from Physical Interaction</h3>
         <p class="vision-statement">
-          I aim to build integrated robotic agents that perceive the physical world, reason
-          and plan with foundation models, retain and retrieve experience through persistent
-          memory, execute through adaptive policies, and collaborate naturally with humans
-          and other agents.
+          I want robots to use images and 3D representations to understand how a scene
+          changes during interaction. By comparing what they predict with what actually
+          happens, robots could decide when to look again, adjust an action, or improve
+          their policies over repeated interactions.
         </p>
         <div class="research-pillars">
-          <p><strong>Perceive &amp; Ground</strong><span>Multimodal sensing, 3D vision, reconstruction, and grounded world models.</span></p>
-          <p><strong>Reason &amp; Remember</strong><span>Foundation models, planning, uncertainty quantification, and persistent memory.</span></p>
-          <p><strong>Plan &amp; Act</strong><span>Robot learning, vision-language-action policies, and adaptive control.</span></p>
-          <p><strong>Interact &amp; Collaborate</strong><span>Human–robot interaction and coordination among multiple agents.</span></p>
+          <p><strong>Perception</strong><span>3D and 4D reconstruction, scene understanding, and geometry for interaction.</span></p>
+          <p><strong>Prediction</strong><span>World models, physical plausibility, and reliable policy evaluation.</span></p>
+          <p><strong>Action</strong><span>Robot manipulation, simulation-to-real transfer, and shared workspaces.</span></p>
+          <p><strong>Learning</strong><span>Continual improvement from physical feedback.</span></p>
         </div>
       </div>
     </section>
@@ -70,11 +72,27 @@ import Layout from '../layouts/Layout.astro';
             <p>Advisors: Daniel Seita &amp; Yue Wang</p>
           </aside>
           <div class="research-body">
-            <h3>Reliable Policy Evaluation with Robotic World Models</h3>
-            <p>Studying how learned world models can support reliable and efficient evaluation of robotic policies.</p>
+            <h3>Benchmarking Hallucinations in Robot World Models</h3>
+            <p>We study whether vision-language models can flag physically implausible events in predicted robot videos, such as objects disappearing or changing shape.</p>
             <ul>
-              <li>Investigating uncertainty and generalization in model-based evaluation.</li>
-              <li>Developing evaluation tools for robot learning systems.</li>
+              <li>Helped define how annotators compare pairs of predicted rollouts and built the web interface for collecting their judgments.</li>
+              <li>Evaluated vision-language model baselines against human judgments of physical plausibility.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="research-item">
+          <aside class="research-meta">
+            <time>Oct–Nov 2026</time>
+            <p>HaRVI Lab, USC</p>
+            <p>Cross-university collaboration</p>
+          </aside>
+          <div class="research-body">
+            <h3>Robot Manipulation with Generated Articulated Objects</h3>
+            <p>The team studied how training on more generated articulated objects affects manipulation performance with a fixed training budget. I deployed and evaluated the learned policies on a Franka Panda robot arm.</p>
+            <ul>
+              <li>Measured task success across trials and documented grasping and pulling failures.</li>
+              <li>Traced repeated grasp errors to noisy RGB-D point clouds and revised the camera setup. On-robot success approached the rate observed in simulation.</li>
             </ul>
           </div>
         </article>
@@ -87,10 +105,10 @@ import Layout from '../layouts/Layout.astro';
           </aside>
           <div class="research-body">
             <h3>Cap2Hap: Contact-Conditioned Vibrotactile Retrieval for Captured 3D Gaussian Scenes</h3>
-            <p>Designed an end-to-end workflow combining 3DGS reconstruction, semantic understanding, and haptic mapping to generate interactive VR environments in under one hour.</p>
+            <p>Cap2Hap turns a single video into a 3D scene that users can touch and explore in VR with vibrotactile feedback.</p>
             <ul>
-              <li>Developed automatic scene cropping and artifact removal to preserve relevant geometry.</li>
-              <li>Integrated Splat Feature Solver to map semantic objects to vibrotactile effects.</li>
+              <li>Compared Gaussian Splatting reconstruction methods and developed adaptive cropping to preserve target geometry and remove artifacts that could trigger false contacts.</li>
+              <li>Integrated semantic features for haptic mapping and designed the user-study questionnaire on scene creation and interaction in VR.</li>
             </ul>
           </div>
         </article>
@@ -136,8 +154,8 @@ import Layout from '../layouts/Layout.astro';
       <article class="project-item">
         <p class="project-meta">Course project · CSCI 544, USC · Sep–Dec 2025</p>
         <h3>Medical Question Answering via LoRA Fine-Tuning and Multi-Agent Collaboration</h3>
-        <p>Fine-tuned Llama-3.1-8B and Qwen3-8B on MedMCQA and PubMedQA, then designed a Triage–Expert–Consultation framework for structured clinical reasoning.</p>
-        <p><strong>Result:</strong> 79.03% accuracy on MedMCQA and a BERTScore F1 of 0.8473 for explanation quality.</p>
+        <p>Contributed to a team study comparing LoRA adaptation and multi-agent inference with Llama-3.1-8B and Qwen3-8B on MedMCQA and PubMedQA.</p>
+        <p><strong>Result:</strong> The team's single-model LoRA Llama configuration reached 79.03% accuracy on MedMCQA.</p>
       </article>
       <p class="archive-link"><a href="https://github.com/Zing110?tab=repositories" target="_blank" rel="noopener noreferrer">Browse additional projects on GitHub →</a></p>
     </section>
@@ -145,7 +163,7 @@ import Layout from '../layouts/Layout.astro';
     <section class="content-section" aria-labelledby="education-title">
       <h2 id="education-title">Education</h2>
       <div class="education-list">
-        <article><div><h3>University of Southern California</h3><p>M.S. in Computer Science (Artificial Intelligence)</p></div><time>2025 – 2027</time></article>
+        <article><div><h3>University of Southern California</h3><p>M.S. in Computer Science (Artificial Intelligence)</p></div><time>2025 – 2027 (expected)</time></article>
         <article><div><h3>Shanghai Jiao Tong University</h3><p>B.Eng. in Electronic and Computer Engineering</p></div><time>2021 – 2025</time></article>
       </div>
     </section>

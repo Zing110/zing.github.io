@@ -5,20 +5,21 @@ import Layout from '../layouts/Layout.astro';
 <Layout title="About — Zeqing Wang" description="About Zeqing Wang's research interests and approach to research engineering.">
   <article class="about-shell">
     <h1>About</h1>
-    <p>I am an M.S. student in Computer Science (Artificial Intelligence) at the University of Southern California. I received my bachelor's degree in Electronic and Computer Engineering from Shanghai Jiao Tong University.</p>
-    <p>My research brings together robot learning, world models, uncertainty quantification, 3D vision, and human–robot interaction. I am especially interested in integrated embodied agents that can perceive, reason, remember, act, and collaborate in the physical world.</p>
+    <p>I am an M.S. student in Computer Science (Artificial Intelligence) at the University of Southern California. I received my B.Eng. in Electronic and Computer Engineering from Shanghai Jiao Tong University.</p>
+    <p>I study how robots can use images and 3D representations to understand a changing workspace. I am interested in how they can use the gap between predicted and observed outcomes to adjust their actions and improve over repeated interactions.</p>
 
     <h2>Research interests</h2>
     <ul>
-      <li><strong>Perception:</strong> multimodal sensing, 3D vision and reconstruction, and grounded world models</li>
-      <li><strong>Cognition:</strong> foundation-model reasoning, uncertainty quantification, planning, and persistent memory</li>
-      <li><strong>Action:</strong> robot learning, vision-language-action policies, and adaptive control</li>
-      <li><strong>Interaction:</strong> human–robot interaction and multi-agent coordination</li>
+      <li><strong>Perception:</strong> 3D and 4D reconstruction and scene representations for interaction</li>
+      <li><strong>Prediction:</strong> physical plausibility in robot world models and reliable policy evaluation</li>
+      <li><strong>Action:</strong> simulation-to-real transfer and manipulation around people</li>
+      <li><strong>Learning:</strong> continual policy improvement from physical feedback</li>
     </ul>
 
     <h2>Background</h2>
-    <p>My experience includes robotic world-model evaluation, 3D Gaussian Splatting for VR and haptics, non-rigid 3D reconstruction for robotic surgery, and reinforcement-learning-based human–robot motion planning.</p>
+    <p>At USC, I have built annotation tools for evaluating robot world models, tested manipulation policies on a Franka Panda, and helped reconstruct interactive scenes for VR and haptics. At Shanghai Jiao Tong University, I worked on soft-tissue deformation estimation and safe motion planning for human–robot collaboration.</p>
     <p>I work primarily with Python, C++, PyTorch, TensorFlow, OpenCV, Unity, ML-Agents, and Linux.</p>
+    <p><a href={`${import.meta.env.BASE_URL}Zeqing_Wang_CV.pdf`}>Download my CV (PDF)</a></p>
     <a class="back-link" href={import.meta.env.BASE_URL}>← Back to homepage</a>
   </article>
 </Layout>
