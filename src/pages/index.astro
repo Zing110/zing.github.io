@@ -55,6 +55,7 @@ import Layout from '../layouts/Layout.astro';
     <section class="content-section" aria-labelledby="news-title">
       <h2 id="news-title">News</h2>
       <ul class="news-list">
+        <li><time datetime="2026-12">Dec 2026</time><span>Our <a href="#robocodeverse">RoboCodeVerse</a> preprint is now on arXiv.</span></li>
         <li><time datetime="2026-09">Sep 2026</time><span>Submitted “Cap2Hap: Contact-Conditioned Vibrotactile Retrieval for Captured 3D Gaussian Scenes” to IEEE VR 2027 as a co-author.</span></li>
         <li><time datetime="2025">2025</time><span>First-author paper on tracking-aware non-rigid 3D reconstruction published at IROS 2025.</span></li>
         <li><time datetime="2025">2025</time><span>Co-authored work on safe human–robot motion planning published in <em>Robotics and Computer-Integrated Manufacturing</em>.</span></li>
@@ -81,19 +82,25 @@ import Layout from '../layouts/Layout.astro';
           </div>
         </article>
 
-        <article class="research-item">
-          <aside class="research-meta">
-            <time>Oct–Nov 2026</time>
-            <p>HaRVI Lab, USC</p>
-            <p>Cross-university collaboration</p>
+        <article class="research-item research-item--publication" id="robocodeverse">
+          <aside class="publication-preview">
+            <span class="venue-tag">arXiv 2026</span>
+            <a class="research-visual" href={`${import.meta.env.BASE_URL}images/robocodeverse-real-robot.png`} aria-label="View the full-size RoboCodeVerse real-robot figure">
+              <img src={`${import.meta.env.BASE_URL}images/robocodeverse-real-robot.png`} width="704" height="288" alt="Two frames showing a Franka Panda grasping a microwave door handle and pulling the door open" loading="lazy" decoding="async" />
+            </a>
+            <small class="publication-context"><a href="https://arxiv.org/html/2612.10470v3#S4.F7">Fig. 7, Zeng et al.</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
           </aside>
           <div class="research-body">
-            <h3>Robot Manipulation with Generated Articulated Objects</h3>
-            <p>The team studied how training on more generated articulated objects affects manipulation performance with a fixed training budget. I deployed and evaluated the learned policies on a Franka Panda robot arm.</p>
+            <h3 class="publication-title"><a href="https://arxiv.org/abs/2612.10470" target="_blank" rel="noopener noreferrer">RoboCodeVerse: Scaling Sim-Verified Articulated Assets as Code for Robot Manipulation</a></h3>
+            <p class="publication-authors">Ziyao Zeng, Xinlei Yu, Yipeng Gao, <strong>Zeqing Wang</strong>, Xiatao Sun, Hao Wang, Shenyuan Gao, Ziyu Guo, Yuan Tian, Zihan Wang, Fengyu Yang, Renrui Zhang, Yunhao Ge, Heather Culbertson, and Daniel Rakita</p>
+            <p class="publication-venue"><em>arXiv preprint, 2026</em></p>
+            <p class="research-links publication-links"><a href="https://arxiv.org/abs/2612.10470" target="_blank" rel="noopener noreferrer">paper</a><span>/</span><a href="https://adonis-galaxy.github.io/RoboCodeVerse/" target="_blank" rel="noopener noreferrer">project page</a></p>
+            <p class="publication-summary">RoboCodeVerse generates articulated objects as code and tests whether a simulated robot can operate them. The team studied how increasing the number of generated assets affects manipulation performance under a fixed training budget. I deployed and evaluated the learned policies on a Franka Panda robot arm.</p>
             <ul>
               <li>Measured task success across trials and documented grasping and pulling failures.</li>
               <li>Traced repeated grasp errors to noisy RGB-D point clouds and revised the camera setup. On-robot success approached the rate observed in simulation.</li>
             </ul>
+            <p class="publication-context">HaRVI Lab, USC · Cross-university collaboration · Oct–Nov 2026</p>
           </div>
         </article>
 
